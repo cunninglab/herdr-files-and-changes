@@ -1,0 +1,20 @@
+{
+  "powerTools": {
+    "repository": "stefanoginella/herdr-powertools",
+    "commit": "304c7c7d6f9b4fb9772396ab18140cfa9ca62032",
+    "codeloadTarGzSha256": "c73dad02a96cabf66794c88be2c89eaa907f81377e21082b7c3ecaa3fc8998c6"
+  },
+  "native": "herdrdev/herdr-app 0.1.21: main layout, sheet-tabs, sheet-side",
+  "icons": "material-extensions/vscode-material-icon-theme 5.40.0 (MIT)",
+  "mapping": {
+    "editor-links": "clfc-links",
+    "file-editor": "clfc-editor",
+    "go-to-file": "clfc-quick-open",
+    "project-search": "clfc-search",
+    "file-explorer": "clfc-files",
+    "git-panel": "clfc-changes",
+    "git-diff": "clfc-diff",
+    "workspace-side": "clfc-sidebar",
+    "workspace-tabs": "clfc-tabs"
+  }
+}

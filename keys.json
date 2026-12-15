@@ -1,0 +1,72 @@
+{
+  "layout:files-and-changes": {
+    "cmd-shift-f": "clfc-search.toggle",
+    "f4": "clfc-search.next",
+    "shift-f4": "clfc-search.prev",
+    "cmd-shift-e": "clfc-tabs.files",
+    "cmd-shift-g": "clfc-tabs.git"
+  },
+  "mod:clfc-editor": {
+    "cmd-s": "clfc-editor.save",
+    "ctrl-w": "clfc-editor.close",
+    "cmd-w": "clfc-editor.close",
+    "cmd-f": "clfc-editor.find",
+    "cmd-alt-f": "clfc-editor.replace",
+    "cmd-g": "clfc-editor.find-next",
+    "cmd-shift-g": "clfc-editor.find-prev",
+    "cmd-shift-v": "clfc-editor.preview",
+    "ctrl-shift-v": "clfc-editor.preview",
+    "cmd-b": "clfc-editor.bold",
+    "cmd-i": "clfc-editor.italic",
+    "cmd-e": "clfc-editor.code",
+    "cmd-k": "clfc-editor.link",
+    "cmd-shift-x": "clfc-editor.strike",
+    "cmd-shift-8": "clfc-editor.bullets",
+    "cmd-shift-7": "clfc-editor.numbers",
+    "cmd-shift-9": "clfc-editor.tasks",
+    "cmd-/": "clfc-editor.comment",
+    "alt-up": "clfc-editor.line-up",
+    "alt-down": "clfc-editor.line-down",
+    "cmd-shift-d": "clfc-editor.duplicate",
+    "cmd-d": "clfc-editor.next-same",
+    "alt-f3": "clfc-editor.next-change",
+    "alt-shift-f3": "clfc-editor.prev-change",
+    "cmd-\\": "clfc-editor.split-right",
+    "cmd-alt-\\": "clfc-editor.other-side",
+    "cmd-shift-f": "clfc-editor.search-project"
+  },
+  "mod:clfc-editor > Input": {
+    "escape": "clfc-editor.escape",
+    "cmd-f": "clfc-editor.find",
+    "ctrl-w": "clfc-editor.close",
+    "cmd-w": "clfc-editor.close",
+    "cmd-shift-v": "clfc-editor.preview",
+    "cmd-\\": "clfc-editor.split-right",
+    "cmd-alt-\\": "clfc-editor.other-side",
+    "ctrl-shift-v": "clfc-editor.preview",
+    "cmd-shift-f": "clfc-editor.search-project",
+    "cmd-s": "clfc-editor.save"
+  },
+  "mod:clfc-quick-open > Input": {
+    "up": "clfc-quick-open.up",
+    "down": "clfc-quick-open.down"
+  },
+  "mod:clfc-search": {
+    "alt-up": "clfc-search.older",
+    "alt-down": "clfc-search.newer"
+  },
+  "mod:clfc-search > Input": {
+    "cmd-shift-f": "clfc-search.toggle",
+    "down": "clfc-search.list",
+    "tab": "clfc-search.tab",
+    "shift-tab": "clfc-search.back-tab"
+  },
+  "mod:clfc-files": {
+    "cmd-alt-c": "clfc-files.copy-path",
+    "cmd-alt-shift-c": "clfc-files.copy-relative-path",
+    "cmd-backspace": "clfc-files.delete",
+    "cmd-z": "clfc-files.undo",
+    "space": "clfc-files.quick-look",
+    "alt-enter": "clfc-files.default-app"
+  }
+}

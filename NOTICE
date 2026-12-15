@@ -1,0 +1,25 @@
+Herdr Files & Changes
+Copyright 2026 cunninglab
+
+This independent community layout modifies Herdr 0.1.21 (Apache-2.0):
+layouts/files-and-changes.json derives from main; clfc-tabs from sheet-tabs;
+clfc-sidebar from sheet-side. These files adapt navigation, controls and links.
+
+Herdr Power Tools
+Copyright 2026 Stefano Ginella
+https://github.com/stefanoginella/herdr-powertools (Apache-2.0)
+
+All other mods, their manifests, and the key bindings adapt Power Tools.
+See upstream/SOURCES.json for originals. Changes include namespacing, unified
+search, working tree first, an embedded diff, draft and replacement guards,
+read-only SSH policy, file previews and opt-in GitHub marks. clfc-editor/review
+contains copies of the adapted clfc-diff scripts. The Power Tools file explorer
+itself adapts Herdr's files mod. Herdr: https://herdr.dev (Apache-2.0).
+
+Material Icon Theme 5.40.0 (MIT) supplies the file icons and generated mapping.
+See mods/clfc-files/icons/LICENSE. Names and marks belong to their owners.
+
+Modified files include keys.json (layout-only and scoped shortcuts), the
+layout, the adapted module manifests (titles, command names, links), scripts,
+and views. Shared shortcut formatting derives from Herdr sheet-side 0.1.19.
+The original Power Tools attribution is reproduced in upstream/NOTICE.

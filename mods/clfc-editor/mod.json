@@ -1,0 +1,79 @@
+{
+  "place": "none",
+  "title": "Editor",
+  "focusable": true,
+  "palette": [
+    {
+      "title": "Diff: Toggle File or Commit List",
+      "command": "clfc-editor.diff-list",
+      "group": "Editor",
+      "words": "show hide sidebar changed files history commits"
+    },
+    {
+      "title": "Editor: Toggle Preview",
+      "command": "clfc-editor.preview",
+      "group": "Editor",
+      "words": "markdown csv svg html render toggle"
+    },
+    {
+      "title": "Editor: Refresh Preview",
+      "command": "clfc-editor.refresh-preview",
+      "group": "Editor",
+      "words": "reload markdown image"
+    },
+    {
+      "title": "Editor: Open HTML in Browser",
+      "command": "clfc-editor.open-browser",
+      "group": "Editor",
+      "words": "html preview interactive"
+    },
+    {
+      "title": "Editor: Open Link at Cursor",
+      "command": "clfc-editor.open-link",
+      "group": "Editor",
+      "words": "url browser website"
+    },
+    {
+      "title": "Editor: Toggle Line Wrap",
+      "command": "clfc-editor.wrap",
+      "group": "Editor",
+      "words": "soft wrap lines"
+    },
+    {
+      "title": "Editor: Split Right",
+      "command": "clfc-editor.split-right",
+      "group": "Editor",
+      "words": "side by side move other two files"
+    },
+    {
+      "title": "Editor: Split Down",
+      "command": "clfc-editor.split-down",
+      "group": "Editor",
+      "words": "top bottom below move other two files"
+    },
+    {
+      "title": "Editor: Toggle Split Direction",
+      "command": "clfc-editor.rotate",
+      "group": "Editor",
+      "words": "rotate side by side top bottom left right"
+    },
+    {
+      "title": "Editor: Focus Other Side",
+      "command": "clfc-editor.other-side",
+      "group": "Editor",
+      "words": "split switch keyboard left right"
+    },
+    {
+      "title": "Editor: Preview to the Side",
+      "command": "clfc-editor.preview-aside",
+      "group": "Editor",
+      "words": "markdown render split live beside"
+    },
+    {
+      "title": "Reveal Active File in Files",
+      "command": "clfc-editor.reveal",
+      "group": "Editor",
+      "words": "show locate explorer tree"
+    }
+  ]
+}

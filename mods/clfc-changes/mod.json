@@ -1,0 +1,42 @@
+{
+  "place": "none",
+  "title": "Changes",
+  "palette": [
+    {
+      "title": "Git: Switch Branch",
+      "command": "clfc-changes.branches",
+      "group": "Git",
+      "words": "checkout refs find"
+    },
+    {
+      "title": "Git: Fetch",
+      "command": "clfc-changes.fetch",
+      "group": "Git",
+      "words": "remote"
+    },
+    {
+      "title": "Git: Pull",
+      "command": "clfc-changes.pull",
+      "group": "Git",
+      "words": "remote fast-forward"
+    },
+    {
+      "title": "Git: Push",
+      "command": "clfc-changes.push",
+      "group": "Git",
+      "words": "remote"
+    },
+    {
+      "title": "Git: Refresh",
+      "command": "clfc-changes.refresh",
+      "group": "Git",
+      "words": "reload"
+    },
+    {
+      "title": "Git: Write Commit Message",
+      "command": "clfc-changes.write",
+      "group": "Git",
+      "words": "generate ai commit message"
+    }
+  ]
+}

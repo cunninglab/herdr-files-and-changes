@@ -1,0 +1,25 @@
+name: Layout checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: command -v rg || brew install ripgrep
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+      - run: node --experimental-vm-modules --test tests/*.mjs
+      - run: python3 scripts/release.py
+      - run: cd dist && shasum -a 256 -c SHA256SUMS && unzip -tq *.zip
+      - run: unzip -q dist/*.zip -d "$RUNNER_TEMP" && diff -qr mods "$RUNNER_TEMP/herdr-files-and-changes/mods"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: layout
+          path: dist/
