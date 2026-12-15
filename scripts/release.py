@@ -36,7 +36,7 @@ for page in [*root.glob('*.md'), *root.glob('docs/*.md')]:
 members = ['LICENSE', 'NOTICE', 'README.md', 'README.zh-CN.md', 'RECIPE.md', 'preview.png',
            'keys.json', 'CHANGELOG.md', 'layouts/files-and-changes.json', 'upstream/SOURCES.json',
            'upstream/NOTICE', 'mods/clfc-files/icons/LICENSE', 'scripts/build.py']
-for folder, suffixes in [('mods', {'.svg', '.js', '.mjs', '.py', '.json'}), ('docs', {'.md', '.png', '.mp4'})]:
+for folder, suffixes in [('mods', {'.svg', '.js', '.mjs', '.py', '.json'}), ('docs', {'.md', '.png', '.mp4', '.gif'})]:
     for f in (root / folder).rglob('*'):
         require(not f.is_symlink(), f'Unexpected link: {f}')
         if f.is_file() and f.relative_to(root).as_posix() not in members:
