@@ -12,6 +12,8 @@
 
 [下载 36 秒 MP4](https://raw.githubusercontent.com/cunninglab/herdr-files-and-changes/v0.1.0/docs/images/workflow.mp4) · [截图与操作步骤](docs/demo.md#中文)
 
+演示为 v0.1.0。开发版的 Markdown 预览中，点 **Edit** 就能输入，原来的按钮叫 **Source**。点 **Preview** 可预览未保存的草稿。
+
 画面录自 Herdr，使用示例支付项目和脚本输出，不是真实 Agent 对话。初次使用时右栏默认收起。
 
 ## 安装

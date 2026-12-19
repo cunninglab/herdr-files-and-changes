@@ -12,6 +12,8 @@ An independent macOS layout for [Herdr](https://herdr.dev). **Files** brings fil
 
 [Download the 36-second MP4](https://raw.githubusercontent.com/cunninglab/herdr-files-and-changes/v0.1.0/docs/images/workflow.mp4) · [Screenshots and walkthrough](docs/demo.md)
 
+The clip shows v0.1.0. In the development version, click **Edit** instead of **Source** to type in a Markdown file. Click **Preview** to read the draft.
+
 Recorded in Herdr using a sample payment repository and scripted terminal output. The layout starts with the right panel closed.
 
 ## Install
