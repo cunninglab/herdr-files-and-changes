@@ -4,7 +4,7 @@
 
 An independent macOS layout for [Herdr](https://herdr.dev). **Files** brings file names and saved text into one search. **Changes** opens on your working tree, with history one click away.
 
-[简体中文](README.zh-CN.md) · [Get v0.1.0](https://github.com/cunninglab/herdr-files-and-changes/releases/tag/v0.1.0) · [Install](docs/installation.md) · [Permissions](docs/permissions.md)
+[简体中文](README.zh-CN.md) · [Get v0.1.1](https://github.com/cunninglab/herdr-files-and-changes/releases/tag/v0.1.1) · [Install](docs/installation.md) · [Permissions](docs/permissions.md)
 
 ## See it in action
 
@@ -12,7 +12,7 @@ An independent macOS layout for [Herdr](https://herdr.dev). **Files** brings fil
 
 [Download the 36-second MP4](https://raw.githubusercontent.com/cunninglab/herdr-files-and-changes/v0.1.0/docs/images/workflow.mp4) · [Screenshots and walkthrough](docs/demo.md)
 
-The clip shows v0.1.0. In the development version, click **Edit** instead of **Source** to type in a Markdown file. Click **Preview** to read the draft.
+The clip shows v0.1.0. In v0.1.1, click **Edit** instead of **Source** to type in a Markdown file. Click **Preview** to read the draft.
 
 Recorded in Herdr using a sample payment repository and scripted terminal output. The layout starts with the right panel closed.
 
@@ -20,7 +20,7 @@ Recorded in Herdr using a sample payment repository and scripted terminal output
 
 Tested on Apple Silicon with **Herdr App 0.1.21**. Git views require Git with `--no-lazy-fetch`, and project search requires `rg`. No external editor, GitHub login, or model subscription is needed. See [compatibility](docs/compatibility.md).
 
-1. Download the ZIP and checksum from [v0.1.0](https://github.com/cunninglab/herdr-files-and-changes/releases/tag/v0.1.0). From the download directory, run `shasum -a 256 -c SHA256SUMS`.
+1. Download the ZIP and checksum from [v0.1.1](https://github.com/cunninglab/herdr-files-and-changes/releases/tag/v0.1.1). From the download directory, run `shasum -a 256 -c SHA256SUMS`.
 2. Save open drafts. Follow the [installation guide](docs/installation.md) to add the layout and its nine namespaced mods without overwriting existing files. **Keep your `keys.json`.**
 3. Check each mod before switching. Try [the walkthrough](docs/demo.md) on a disposable project. [Uninstall and rollback](docs/uninstall.md) are documented.
 
@@ -29,7 +29,7 @@ Tested on Apple Silicon with **Herdr App 0.1.21**. Git views require Git with `-
 
 ```text
 Read my Herdr home's AGENTS.md and review this pinned layout:
-https://github.com/cunninglab/herdr-files-and-changes/tree/v0.1.0
+https://github.com/cunninglab/herdr-files-and-changes/tree/v0.1.1
 Explain file, program and network access first. Keep my layout, shortcuts
 and drafts. Follow docs/installation.md, do not overwrite files, and
 check all nine mods before switching.

@@ -4,7 +4,7 @@
 
 这是为 macOS 上的 [Herdr](https://herdr.dev) 做的独立社区布局。**Files** 把文件名和已保存正文放进同一个搜索框；**Changes** 默认先看工作树，需要时再打开历史。
 
-[English](README.md) · [下载 v0.1.0](https://github.com/cunninglab/herdr-files-and-changes/releases/tag/v0.1.0) · [安装](docs/installation.md) · [权限](docs/permissions.md)
+[English](README.md) · [下载 v0.1.1](https://github.com/cunninglab/herdr-files-and-changes/releases/tag/v0.1.1) · [安装](docs/installation.md) · [权限](docs/permissions.md)
 
 ## 看演示
 
@@ -12,7 +12,7 @@
 
 [下载 36 秒 MP4](https://raw.githubusercontent.com/cunninglab/herdr-files-and-changes/v0.1.0/docs/images/workflow.mp4) · [截图与操作步骤](docs/demo.md#中文)
 
-演示为 v0.1.0。开发版的 Markdown 预览中，点 **Edit** 就能输入，原来的按钮叫 **Source**。点 **Preview** 可预览未保存的草稿。
+演示为 v0.1.0。v0.1.1 的 Markdown 预览中，点 **Edit** 就能输入，原来的按钮叫 **Source**。点 **Preview** 可预览未保存的草稿。
 
 画面录自 Herdr，使用示例支付项目和脚本输出，不是真实 Agent 对话。初次使用时右栏默认收起。
 
@@ -20,7 +20,7 @@
 
 已在 Apple Silicon、**Herdr App 0.1.21** 上测试。Git 视图需要支持 `--no-lazy-fetch` 的 Git，项目搜索需要 `rg`。不需要外部编辑器、GitHub 登录或模型订阅。详见[兼容性](docs/compatibility.md)。
 
-1. 从 [v0.1.0](https://github.com/cunninglab/herdr-files-and-changes/releases/tag/v0.1.0) 下载 ZIP 和校验清单，在下载目录运行 `shasum -a 256 -c SHA256SUMS`。
+1. 从 [v0.1.1](https://github.com/cunninglab/herdr-files-and-changes/releases/tag/v0.1.1) 下载 ZIP 和校验清单，在下载目录运行 `shasum -a 256 -c SHA256SUMS`。
 2. 先保存草稿。按[安装指南](docs/installation.md)添加布局和九个独立命名的模组，不覆盖原文件。**保留原来的 `keys.json`。**
 3. 逐个检查模组再切换。先在临时项目里[走一遍演示](docs/demo.md#中文)。如有问题，可按[卸载指南](docs/uninstall.md)切回原布局。
 
@@ -29,7 +29,7 @@
 
 ```text
 先读我的 Herdr 配置目录中的 AGENTS.md，再审核这个固定版本：
-https://github.com/cunninglab/herdr-files-and-changes/tree/v0.1.0
+https://github.com/cunninglab/herdr-files-and-changes/tree/v0.1.1
 先说明文件、外部程序和联网行为，保留现有布局、快捷键和草稿。
 按 docs/installation.md 操作，不覆盖同名文件，逐个检查九个模组后再切换。
 ```
