@@ -11,7 +11,7 @@ The supplied [keymap](../keys.json) is a fragment. Existing terminal, mod and in
 | Editor | ⌘S / ⌘W | Save / close |
 | Editor | ⌘F / ⌥⌘F | Find / replace |
 | Editor | ⇧⌘G | Previous find match, not Changes |
-| Editor | ⇧⌘V | Toggle preview |
+| Editor | ⇧⌘V | Switch between Edit and Preview |
 | Embedded Diff | Esc / ⌘W | Return to the editor, or close if empty |
 
 Keep Command-P as configured. To opt into quick-open, bind an unused key in `layout:files-and-changes` to `mod.open:clfc-quick-open`. A native find field or input method may consume Escape first.

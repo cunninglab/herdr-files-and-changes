@@ -38,11 +38,11 @@ function fixture() {
   cx.timer.after = () => {};
   const editor = view(mod('clfc-editor/main'), {
     ...host, previews, edit, VirtualListScrollHandle: {new: () => ({})}, h_flex: row, div: row, theme: () => ({}), settings: () => ({}),
-    checking: () => false, notify() {}, console,
+    keys: () => [], checking: () => false, notify() {}, console,
     localStorage: {setItem: (k,v) => storage.set(k,v), getItem: k => storage.get(k)},
     InputState: { new: () => ({on(){}, value: () => ''}) },
     ScrollHandle: { new: () => ({release(){}}) },
-    EditorState: { new: opts => ({...opts, value: () => opts.value, on(){}, release(){}}) },
+    EditorState: { new: opts => ({...opts, value: () => opts.value, on(){}, focus(){}, release(){}}) },
   });
   Object.assign(editor, {docs: [], tab: 'tab', serial: 0, split: null, head(){}, measure(){},
     textStats(){}, focus(){}, refreshPreview(){}, look(){}, refreshMarkdown(){}});
@@ -274,4 +274,27 @@ test('the default repository probe does not contact GitHub', async () => {
   const {repo} = functionsFrom(mod('clfc-changes/hub'),{exec: async (...args) => calls.push(args)},['repo']);
   assert.equal(await repo('/demo',null), null);
   assert.deepEqual(calls, []);
+});
+
+test('Edit in preview takes the keyboard and keeps the same draft across Preview', async () => {
+  const {editor, open, type, disk, cx} = fixture();
+  const d = await open(note, {temporary:true});
+  let focused = false;
+  delete editor.focus;
+  editor.handle = {focus() { focused = false; }};
+  d.state.focus = () => { focused = true; };
+  editor.button = (_t, _id, label, _hint, click) => ({label, click});
+  const buttons = () => editor.acts({}, editor.cur, editor.doc());
+  assert.equal(buttons()[0].label, 'Edit');
+  buttons()[0].click(cx);
+  assert.ok(focused);
+  type(d, 'draft');
+  buttons().find(b => b.label === 'Preview').click(cx);
+  assert.equal(focused, false);
+  buttons()[0].click(cx);
+  assert.ok(focused);
+  assert.equal(d.state.value(), 'draft');
+  assert.equal(disk.get(note), 'before\n');
+  await open(note, {on:'ssh'});
+  assert.ok(!buttons().some(b => b.label === 'Edit'));
 });

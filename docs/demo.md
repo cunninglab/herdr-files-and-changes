@@ -2,6 +2,10 @@
 
 [English README](../README.md) · [中文 README](../README.zh-CN.md) · [Download the MP4 (36 seconds)](https://raw.githubusercontent.com/cunninglab/herdr-files-and-changes/v0.1.0/docs/images/workflow.mp4)
 
+The v0.1.0 captures show **Source**. In the development version, use **Edit** to type, **Preview** to read the draft, and `⌘S` to save.
+
+![Development version with Edit first under the file tab](images/edit-panel.png)
+
 These are captures from Herdr with a synthetic project. The terminal text is scripted.
 
 ### 1. Find a file or a line
@@ -23,6 +27,8 @@ Focus the diff and press **Esc** to return to the open note. **Viewed** helps tr
 ![Herdr workspace with the terminal beside the editor](images/files.png)
 
 ## 中文
+
+演示为 v0.1.0。开发版把 **Source** 改为 **Edit**，点击后直接输入。点 **Preview** 可阅读草稿，按 `⌘S` 保存。
 
 1. **Files** 搜 `retry`，可同时看到文件名和已保存正文的匹配。未保存的草稿不参与项目搜索。
 2. **Changes** 默认显示工作树。点文件查看 Diff，已暂存和未暂存分开；需要时再打开历史。

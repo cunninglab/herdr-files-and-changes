@@ -144,7 +144,7 @@ function location() {
   return at;
 }
 const key = () => JSON.stringify(location());
-const PER_FOLDER = 500, TOTAL = 5000;
+const PER_FOLDER = 500, TOTAL = 5000, ROW = 28;
 
 async function directory(path, on) {
   const windowsDirectory = async () => {
@@ -311,7 +311,10 @@ export default class Files extends View {
     this.refresh(cx);
     // Background work: not in a check, which would leave the timer and the loop stranded.
     if (checking()) return;
-    cx.timer.every(500, cx => this.refreshIfDue(cx));
+    cx.timer.every(500, cx => {
+      this.refreshIfDue(cx);
+      this.checkViewport(cx);
+    });
     cx.spawn(async cx => {
       for (;;) {
         const command = await nextCommand();
@@ -916,9 +919,7 @@ export default class Files extends View {
     if (cx) this.holdKeys(turn, cx);
   }
 
-  // After a single click on a file: the keyboard back in the tree, at each of KEEP_AFTER ms after
-  // the click, while that click is still the last open and the tab's focused pane is still its
-  // editor. A click in the editor's text within those 250 ms would lose the keyboard to the tree.
+  // A press outside Files cancels the pending focus requests for this open.
   holdKeys(turn, cx) {
     const tab = focused()?.tab;
     for (const ms of KEEP_AFTER) cx.timer.after(ms, cx => {
@@ -973,7 +974,7 @@ export default class Files extends View {
       this.anchor = from;
       this.selection = range(this.tree, from, next);
       this.cursor = next;
-      this.scroll.scroll_to_item(this.tree.indexOf(next));
+      this.scrollTo = next;
       cx.stop_propagation();
       cx.notify();
       return;
@@ -1000,7 +1001,7 @@ export default class Files extends View {
         else if (ops.parent(this.tree[at + 1] ?? "") === path) next = this.tree[at + 1];
       } else if (path && e.key === "enter") this.open(path);
     } else return;
-    if (next) { this.cursor = next; this.scroll.scroll_to_item(this.tree.indexOf(next)); }
+    if (next) { this.cursor = next; this.scrollTo = next; }
     // A plain arrow leaves the keyboard's row alone selected (none drawn as selected), as a click.
     if (e.key !== "enter" && e.key !== "escape") { this.selection = new Set(); this.anchor = this.cursor; }
     cx.stop_propagation();
@@ -1017,6 +1018,12 @@ export default class Files extends View {
     for (const entry of this.entries.get(prefix) ?? []) {
       if (out.length >= TOTAL) break;
       const path = prefix ? `${prefix}/${entry.name}` : entry.name, open = this.folders.has(path);
+      const index = this.tree.push(path) - 1;
+      // ScrollHandle addresses direct children. Keep their indices and the expanded ancestors.
+      if (!open && (index < s.start || index >= s.end)) {
+        out.push(div().h(ROW).flex_none().on_drop((e, cx) => this.dropped(e.paths, entry.dir ? path : prefix, cx)));
+        continue;
+      }
       const absolute = ops.under(this.root, path);
       const git = s.git, nested = entry.repo && open ? this.nestedGit.get(path) : null;
       const change = git.marks[absolute];
@@ -1030,8 +1037,7 @@ export default class Files extends View {
       const target = aim !== null && aim !== "" && ops.within(path, aim);
       // Selected with Cmd, Ctrl or Shift: its own color, apart from the editor's file and the hover.
       const picked = sel.has(path);
-      this.tree.push(path);
-      out.push(h_flex().id(`file-${path}`).h(28).flex_none().pl(8 + depth * 18).pr(8).gap(7).items_center().rounded(7).cursor_pointer()
+      out.push(h_flex().id(`file-${path}`).h(ROW).flex_none().pl(8 + depth * 18).pr(8).gap(7).items_center().rounded(7).cursor_pointer()
         .when(target, el => el.bg(path === aim ? t.selected : t.hover))
         .when(!target && picked, el => el.bg(t.selection))
         .when(!target && !picked && path === s.highlight, el => el.bg(t.selected))
@@ -1128,6 +1134,21 @@ export default class Files extends View {
     if (!d.moving && Math.hypot(e.position.x - d.x, e.position.y - d.y) > DRAG_FROM) { d.moving = true; cx.notify(); }
   }
 
+  // Native scrolling (including a scrollbar drag) can move without a script render.
+  checkViewport(cx) {
+    if (!this.buffer) return;
+    const top = Math.floor(this.scroll.offset().y / ROW);
+    if (top !== this.buffer.top) cx.notify();
+  }
+
+  wheel(cx) {
+    if (!this.buffer || this.scrollCheck) return;
+    this.scrollCheck = cx.timer.after(16, cx => {
+      this.scrollCheck = null;
+      this.checkViewport(cx);
+    });
+  }
+
   findProject() {
     const id = this.findAsk = Date.now() + ":" + Math.random(), f = focused();
     this.pendingPreview = null;
@@ -1156,11 +1177,20 @@ export default class Files extends View {
           shared("clfc-editor.shown")?.[reveal.tab]?.path === reveal.path &&
           (this.on ?? null) === reveal.on) this.reveal(cx);
     });
+    const previous = this.tree;
     this.tree = [];
     const highlight = this.handle.is_focused() ? this.cursor ?? shown ?? this.entries.get("")?.[0]?.name : shown;
     // What a drag from a row of several selected hands a terminal: all of their paths.
     const dragAll = this.root && this.selection.size > 1 ? outermost([...this.selection]).map(p => ops.under(this.root, p)) : null;
-    const list = this.rows("", 0, [], t, { dark: settings().dark !== false, parent: this.root?.split("/").pop(), ignored: this.inIgnored, git: this.git, highlight, dragAll });
+    const top = Math.floor(this.scroll.offset().y / ROW);
+    const page = Math.ceil(this.scroll.viewport_size().height / ROW);
+    // Keep an extra viewport on either side. A reveal can jump outside both.
+    const target = this.scrollTo ? previous.indexOf(this.scrollTo) : top;
+    const buffered = page && !this.drag?.moving && target >= top - page && target < top + 2 * page && target >= 0;
+    const start = buffered ? top - page : 0, end = buffered ? top + 2 * page : Infinity;
+    const list = this.rows("", 0, [], t, { start, end, dark: settings().dark !== false, parent: this.root?.split("/").pop(), ignored: this.inIgnored, git: this.git, highlight, dragAll });
+    this.buffer = start > 0 || end < list.length ? { top } : null;
+    if (start > 0 && top >= list.length) cx.spawn(async cx => { await cx.sleep(0); this.checkViewport(cx); });
     // What is no longer drawn (moved, trashed, gone in a refresh, in a folder folded) is no
     // longer selected.
     this.selection = prune(this.selection, this.tree);
@@ -1188,7 +1218,7 @@ export default class Files extends View {
       // in the window. A window can be pressed with no move seen before it (back from another
       // Space), so this stays beside follow()'s.
       .on_mouse_down("left", (e, cx) => this.panelPress(e, cx))
-      .on_mouse_down_out((_e, cx) => { this.pendingPreview = null; this.still(cx); })
+      .on_mouse_down_out((_e, cx) => { this.opens = (this.opens ?? 0) + 1; this.pendingPreview = null; this.still(cx); })
       .child(h_flex().id("files-head").h(bare ? BARE_HEAD : 42).flex_none().px(14).gap(8).items_center()
         .when(bare, el => el.text_size(12.5))
         .when(!bare, el => el.border_b(1).border_color(t.border))
@@ -1199,7 +1229,11 @@ export default class Files extends View {
         .when(Boolean(active), el => el.child(h_flex().id("files-reveal").size(24).flex_none().items_center().justify_center().rounded(6).cursor_pointer()
           .hover(st => st.bg(t.hover)).tooltip("Reveal active file in Files").on_click((_e, cx) => this.reveal(cx))
           .child(svg("mods/clfc-files/reveal.svg").size(15).text_color(t.muted)))))
-      .child(v_flex().id("files-tree").track_scroll(this.scroll).flex_1().min_h(0).overflow_y_scrollbar().p(5).border_1().border_color(this.over?.dir === "" ? t.accent : CLEAR).rounded_b(10)
+      .child(v_flex().id("files-tree").track_scroll(this.scroll)
+        .on_scroll_wheel((_e, cx) => this.wheel(cx))
+        .on_window_mouse_up("left", (_e, cx) => this.checkViewport(cx))
+        .on_size_change((_size, cx) => cx.notify())
+        .flex_1().min_h(0).overflow_y_scrollbar().p(5).border_1().border_color(this.over?.dir === "" ? t.accent : CLEAR).rounded_b(10)
         // A release here that no row took (the padding) ends the drag at once; ended() would a
         // step later, once it watches the window (the draw after the press).
         .on_mouse_up("left", (_e, cx) => this.still(cx))
