@@ -916,9 +916,7 @@ export default class Files extends View {
     if (cx) this.holdKeys(turn, cx);
   }
 
-  // After a single click on a file: the keyboard back in the tree, at each of KEEP_AFTER ms after
-  // the click, while that click is still the last open and the tab's focused pane is still its
-  // editor. A click in the editor's text within those 250 ms would lose the keyboard to the tree.
+  // A press outside Files cancels the pending focus requests for this open.
   holdKeys(turn, cx) {
     const tab = focused()?.tab;
     for (const ms of KEEP_AFTER) cx.timer.after(ms, cx => {
@@ -1188,7 +1186,7 @@ export default class Files extends View {
       // in the window. A window can be pressed with no move seen before it (back from another
       // Space), so this stays beside follow()'s.
       .on_mouse_down("left", (e, cx) => this.panelPress(e, cx))
-      .on_mouse_down_out((_e, cx) => { this.pendingPreview = null; this.still(cx); })
+      .on_mouse_down_out((_e, cx) => { this.opens = (this.opens ?? 0) + 1; this.pendingPreview = null; this.still(cx); })
       .child(h_flex().id("files-head").h(bare ? BARE_HEAD : 42).flex_none().px(14).gap(8).items_center()
         .when(bare, el => el.text_size(12.5))
         .when(!bare, el => el.border_b(1).border_color(t.border))

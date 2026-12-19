@@ -1711,6 +1711,7 @@ export default class FileEditor extends View {
     // A button's command is for its own side, which the keyboard may not be on yet.
     const does = name => cx => { this.enter(side); this.command(name, cx); };
     if (d?.state) {
+      if (d.kind && !d.readonly) out.push(this.button(t, `fe-preview-${k}`, d.preview ? "Edit" : "Preview", hint(d.preview ? "Edit file" : "Show it rendered", "preview"), does("preview"), { bold: d.preview }));
       const last = this.review?.req;
       const same = last && (last.on ?? null) === (d.on ?? null) && `${last.root}/${this.review.cur?.path}` === d.path;
       if (same || d.diff.marks.length && !d.dirty) out.push(this.button(t, `fe-review-${k}`, "Diff", "Review saved changes", cx => {
@@ -1720,7 +1721,6 @@ export default class FileEditor extends View {
       }));
       if (!d.preview) out.push(this.button(t, `fe-wrap-${k}`, "Wrap", hint(d.wrap ? "Long lines wrap: scroll them sideways instead" : "Long lines scroll sideways: wrap them instead", "wrap"), does("wrap"), { on: d.wrap }));
       if (d.markdown) out.push(this.button(t, `fe-split-${k}`, this.pageBeside(d) ? "Unsplit" : "Split", "Markdown beside source", does("preview-aside")));
-      if (d.kind && !d.readonly) out.push(this.button(t, `fe-preview-${k}`, d.preview ? "Source" : "Preview", hint(d.preview ? "Back to the text" : "Show it rendered", "preview"), does("preview"), { on: d.preview }));
       if (d.diff.marks.length > 0 && !d.preview) out.push(this.button(t, `fe-changes-${k}`, `±${d.diff.marks.length}`,
         hint(`${d.diff.marks.length === 1 ? "1 change" : `${d.diff.marks.length} changes`} since the last commit: go to the next`, "next-change"), does("next-change")));
       out.push(this.button(t, `fe-find-${k}`, "Find", hint("Find in this file", "find"), does("find"), { on: side.find.open }));
@@ -2540,8 +2540,8 @@ export default class FileEditor extends View {
       .on_mouse_down("back", (_e, cx) => { this.cycle(-1, cx, side); cx.notify(); })
       .on_mouse_down("forward", (_e, cx) => { this.cycle(1, cx, side); cx.notify(); })
       .child(this.strip(t, side, narrow ? [] : acts))
-      .when(narrow && acts.length > 0, el => el.child(h_flex().id(`fe-acts-${k}`).h(30).flex_none().px(6).gap(2).items_center().justify_end()
-        .border_b(1).border_color(t.border).overflow_hidden().children(acts)))
+      .when(narrow && acts.length > 0, el => el.child(h_flex().id(`fe-acts-${k}`).h(30).flex_none().px(6).gap(2).items_center()
+        .border_b(1).border_color(t.border).overflow_x_scroll().children(acts)))
       .when(Boolean(d?.state && d.markdown && !d.preview && !d.readonly), el => el.child(this.tools(t, side)))
       .when(Boolean(d?.state && side.find.open), el => el.child(this.finder(t, side, d)))
       .when(Boolean(d?.state && d.notice), el => el.child(this.notice(t, d)))
@@ -2593,7 +2593,7 @@ export default class FileEditor extends View {
     const veil = two && this.wasFocused ? Math.min(1, veilOf(layout())) : 0;
     const wide = i => (this.size?.width ?? Infinity) * (down || !two ? 1 : i ? 1 - ratio : ratio);
     const part = (side, i) => {
-      const el = this.sideView(t, side, two && wide(i) < NARROW, side === this.cur ? 0 : veil, cx);
+      const el = this.sideView(t, side, wide(i) < NARROW, side === this.cur ? 0 : veil, cx);
       if (!two || i) return el.flex_1();
       const first = down ? el.h(`${ratio * 100}%`).border_b(1) : el.w(`${ratio * 100}%`).border_r(1);
       return first.flex_none().border_color(t.border);

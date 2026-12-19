@@ -42,7 +42,7 @@ function fixture() {
     localStorage: {setItem: (k,v) => storage.set(k,v), getItem: k => storage.get(k)},
     InputState: { new: () => ({on(){}, value: () => ''}) },
     ScrollHandle: { new: () => ({release(){}}) },
-    EditorState: { new: opts => ({...opts, value: () => opts.value, on(){}, release(){}}) },
+    EditorState: { new: opts => ({...opts, value: () => opts.value, on(){}, focus(){}, release(){}}) },
   });
   Object.assign(editor, {docs: [], tab: 'tab', serial: 0, split: null, head(){}, measure(){},
     textStats(){}, focus(){}, refreshPreview(){}, look(){}, refreshMarkdown(){}});
