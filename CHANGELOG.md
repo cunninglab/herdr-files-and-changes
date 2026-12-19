@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## 0.1.1
 
 - Click **Edit** in a writable preview to start typing. Narrow editor panes put actions below the file tabs.
 - Files no longer takes the keyboard back after you click in the editor.
