@@ -232,3 +232,58 @@ test("restart keeps the folder limit but requires opting back into Replace", asy
   assert.equal(after.panel.canReplace(), false);
   assert.equal(after.panel.to.value(), "");
 });
+
+function filesView() {
+  const handlers = {}, icons = [];
+  let top = 0;
+  const box = () => {
+    const element = new Proxy({}, {get: (_, key) => (arg, fn) => {
+      if (key === "when" && arg) fn(element);
+      if (key === "on_mouse_down_out" || key === "on_scroll_wheel") handlers[key] = arg;
+      return element;
+    }});
+    return element;
+  };
+  const f = fixture({
+    ops: {waiting: () => false, openPane() {}},
+    host: {
+      theme: () => ({}), settings: () => ({}), window: () => ({active: true}),
+      props: () => ({bare: true}), Input: {new: box}, div: box, h_flex: box, v_flex: box, svg: box,
+      fileIcon: name => name, image: name => { icons.push(name); return box(); },
+      prune: selection => selection,
+    },
+  });
+  const {tree, cx} = f;
+  tree.root = "/repo";
+  tree.entries.set("", Array.from({length: 400}, (_, i) => ({name: `${i}.md`})));
+  tree.scroll.offset = () => ({y: top});
+  tree.scroll.viewport_size = () => ({height: 280});
+  const render = y => { top = y; icons.length = 0; tree.render(cx); return icons; };
+  return {...f, render, handlers};
+}
+
+test("Files stops reclaiming focus after a press in the editor", () => {
+  const f = filesView();
+  f.render(0);
+  f.tree.open("0.md", true, false, f.cx);
+  f.pane.mod = "clfc-editor";
+  f.timers.shift().fn(f.cx);
+  assert.ok(f.tree.handle.is_focused());
+  const editor = f.cx.focus_handle();
+  f.handlers.on_mouse_down_out({}, f.cx);
+  editor.focus();
+  for (const timer of f.timers) timer.fn(f.cx);
+  assert.ok(editor.is_focused(), "Files stole focus from Editor");
+});
+
+test("Files draws nearby icons but keeps offscreen paths for keyboard navigation", () => {
+  const f = filesView();
+  const first = f.render(0);
+  assert.ok(first.includes("0.md"));
+  assert.ok(!first.includes("390.md"), "built offscreen icon");
+  assert.equal(f.tree.tree.length, 400);
+  const last = f.render(390 * 28);
+  assert.ok(last.includes("399.md"));
+  assert.ok(!last.includes("0.md"));
+  assert.equal(f.tree.tree[390], "390.md");
+});
