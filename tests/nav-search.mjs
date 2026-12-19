@@ -259,7 +259,7 @@ function filesView() {
   tree.scroll.offset = () => ({y: top});
   tree.scroll.viewport_size = () => ({height: 280});
   const render = y => { top = y; icons.length = 0; tree.render(cx); return icons; };
-  return {...f, render, handlers};
+  return {...f, render, handlers, scrollTo: y => { top = y; }};
 }
 
 test("Files stops reclaiming focus after a press in the editor", () => {
@@ -286,4 +286,19 @@ test("Files draws nearby icons but keeps offscreen paths for keyboard navigation
   assert.ok(last.includes("399.md"));
   assert.ok(!last.includes("0.md"));
   assert.equal(f.tree.tree[390], "390.md");
+});
+
+test("Files refreshes after native scrolling and exposes a distant keyboard target", () => {
+  const f = filesView();
+  let redraws = 0;
+  f.cx.notify = () => redraws++;
+  f.render(0);
+  f.handlers.on_scroll_wheel({}, f.cx);
+  f.scrollTo(390 * 28);
+  for (const timer of f.timers) timer.fn(f.cx);
+  assert.ok(redraws > 0);
+  f.tree.handle.focus();
+  f.tree.cursor = "389.md";
+  f.tree.treeKey({key: "down"}, f.cx);
+  assert.ok(f.render(0).includes("390.md"));
 });
